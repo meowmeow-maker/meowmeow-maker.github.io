@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 💗</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Cute Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #fff;
+      padding: 50px 40px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(255, 105, 180, 0.25);
+      max-width: 420px;
+      width: 90%;
+      position: relative;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.8rem;
+      color: #ff4f8b;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      margin-top: 35px;
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      padding: 14px 35px;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4f8b, #ff85b3);
+      color: white;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 10px 25px rgba(255, 79, 139, 0.4);
+    }
+
+    #yesBtn:hover {
+      transform: translateX(-50%) scale(1.08);
+      box-shadow: 0 15px 30px rgba(255, 79, 139, 0.6);
+    }
+
+    #noBtn {
+      background: #ffe3ed;
+      color: #ff4f8b;
+      top: 55px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 8px 18px rgba(255, 79, 139, 0.2);
+    }
+
+    .celebration {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #ff9acb, #ffd6e8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    .celebration.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .celebration h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3rem;
+      color: white;
+      margin-bottom: 15px;
+    }
+
+    .celebration p {
+      font-size: 1.2rem;
+      color: #fff;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.8);
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1>Will you be my Valentine? 💕</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+  </div>
+
+  <div class="celebration" id="celebration">
+    <h2>Yay!!! 💞💐</h2>
+    <p>
+   You just made my heart so, so happy 💖</br>
+   I’d choose you in every universe, on every timeline, without hesitation. </br>
+   Thank you for being my favorite person, my safe place, and my reason to smile a little wider.</br>
+   Here’s to stolen glances in public, warm hugs as soon as entering into the house, and making memories that feel like home.</br>
+   Can't wait to celebrate Valentine’s Day with my favorite yes 💘
+    </p>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const celebration = document.getElementById('celebration');
+    const card = document.getElementById('card');
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('click', moveNoButton);
+
+    function moveNoButton() {
+      const x = Math.random() * 80;
+      const y = Math.random() * 60;
+      noBtn.style.left = x + '%';
+      noBtn.style.top = y + 'px';
+    }
+
+    yesBtn.addEventListener('click', () => {
+      celebration.classList.add('show');
+      card.style.display = 'none';
+      startHearts();
+    });
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '💗';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.bottom = '-20px';
+        heart.style.fontSize = 18 + Math.random() * 25 + 'px';
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 6000);
+      }, 250);
+    }
+  </script>
+
+</body>
+</html>
